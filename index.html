@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STALZONE — Калькулятор лиг и подарков Ёлочки</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>STALZONE • Калькулятор лиг и подарков Ёлочки</h1>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-title">
+          <span>Параметры вашей Ёлочки</span>
+          <span id="rarityBadge" class="badge badge-master">Мастерский сет</span>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label>Целевая лига</label>
+            <select id="leagueSelect" onchange="onLeagueChange()">
+              <option value="0">Снежная лига (от 0)</option>
+              <option value="70000">Деревянная лига (от 70 000)</option>
+              <option value="130000">Бронзовая лига (от 130 000)</option>
+              <option value="300000">Серебряная лига (от 300 000)</option>
+              <option value="480000" selected>Золотая лига (от 480 000)</option>
+              <option value="610696">Платиновая лига • Топ 1000 (от 610 696)</option>
+              <option value="694488">Ледяная лига • Топ 250 (от 694 488)</option>
+            </select>
+          </div>
+          <div>
+            <label>Порог очков цели (можно менять вручную)</label>
+            <input type="number" id="targetScore" value="480000" step="100" oninput="updateLivePreview()" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label>Собираемый сет украшений</label>
+            <select id="setSelect" onchange="onSetChange()">
+              <option value="master_art" data-tier="master">Артефактные украшения (Мастер)</option>
+              <option value="master_stalker" data-tier="master">Сталкерские украшения (Мастер)</option>
+              <option value="master_digger" data-tier="master">Украшения диггеров (Мастер)</option>
+              <option value="vet_future" data-tier="veteran">Футуристичные украшения (Ветеран)</option>
+              <option value="vet_ginger" data-tier="veteran">Пряничные украшения (Ветеран)</option>
+              <option value="stl_craft" data-tier="stalker">Крафтовые украшения (Сталкер)</option>
+              <option value="stl_plush" data-tier="stalker">Плюшевые украшения (Сталкер)</option>
+              <option value="nov_blue" data-tier="novice">Синие украшения (Новичок)</option>
+              <option value="nov_red" data-tier="novice">Красные украшения (Новичок)</option>
+            </select>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+            <div>
+              <label>Снеговик (S)</label>
+              <input type="number" id="snowmanBonus" value="0" step="100" oninput="updateLivePreview()" />
+            </div>
+            <div>
+              <label>События (E)</label>
+              <input type="number" id="eventsBonus" value="0" step="100" oninput="updateLivePreview()" />
+            </div>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button type="button" class="tab-btn active" id="tabDetailed" onclick="switchMode('detailed')">Точная настройка слотов (14 шт.)</button>
+          <button type="button" class="tab-btn" id="tabQuick" onclick="switchMode('quick')">Быстрый ввод по текущим очкам</button>
+        </div>
+
+        <div id="modeDetailed">
+          <div class="bulk-bar">
+            <span>Массово задать уровень всем 14 слотам:</span>
+            <div class="bulk-controls">
+              <input type="number" id="bulkLevelInput" value="7" min="0" max="20" />
+              <button type="button" class="btn-small" onclick="applyBulkLevel()">Применить ко всем</button>
+            </div>
+          </div>
+
+          <div id="individualSlotsContainer" class="individual-slots"></div>
+        </div>
+
+        <div id="modeQuick" style="display: none;">
+          <label>Ваши текущие очки ёлочки (из интерфейса игры)</label>
+          <input type="number" id="quickCurrentScore" value="0" step="500" oninput="updateLivePreview()" />
+          <p class="hint-text">Калькулятор автоматически подберёт стартовые уровни вашего сета, соответствующие введённому счёту.</p>
+        </div>
+
+        <div class="prices-section">
+          <div class="prices-title">Стоимость 1 подарка (валюта / руб.)</div>
+          <div class="prices-grid">
+            <div class="price-box">
+              <label>Скромный</label>
+              <input type="number" id="price_modest" value="9000" min="0" step="100" oninput="runCalculation()" />
+            </div>
+            <div class="price-box">
+              <label>Маленький</label>
+              <input type="number" id="price_small" value="9000" min="0" step="500" oninput="runCalculation()" />
+            </div>
+            <div class="price-box">
+              <label>Обычный</label>
+              <input type="number" id="price_normal" value="9000" min="0" step="1000" oninput="runCalculation()" />
+            </div>
+            <div class="price-box">
+              <label>Большой</label>
+              <input type="number" id="price_large" value="10000" min="0" step="1000" oninput="runCalculation()" />
+            </div>
+            <div class="price-box">
+              <label>Огромный</label>
+              <input type="number" id="price_huge" value="13500" min="0" step="1000" oninput="runCalculation()" />
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-calc" onclick="recalcWithAutoCombo()">Рассчитать необходимое количество и бюджет</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Результат расчёта</span>
+          <span class="sim-label" id="simCountBadge"></span>
+        </div>
+
+        <div class="summary-banner">
+          <div class="summary-row">
+            <span>Минимальный бюджет до цели:</span>
+            <span class="summary-val" style="color: #4ade80;" id="resBestCost">0 ₽</span>
+          </div>
+          <div class="summary-row">
+            <span>Расчётный счёт сейчас:</span>
+            <span class="summary-val" id="resCurrentScore">0</span>
+          </div>
+          <div class="summary-row">
+            <span>Не хватает до цели:</span>
+            <span class="summary-val accent-text" id="resDiffScore">0</span>
+          </div>
+        </div>
+
+        <div id="giftResults" class="gift-list"></div>
+
+        <div class="formula-note">
+          Каждый подарок даёт 1 случайное украшение + <b>1 снежинку (+1 очко)</b>. Апгрейд уровня требует <b>2<sup>L</sup></b> дубликатов. Указаны мат. ожидание (M) и дисперсия (D, σ).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
