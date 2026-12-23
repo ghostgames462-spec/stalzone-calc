@@ -325,6 +325,21 @@ input:focus, select:focus {
   border-radius: 8px;
 }
 
+.author-badge {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 3px 10px;
+  font-size: 11px;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+.author-badge span {
+  color: var(--accent);
+  font-weight: 600;
+}
+
 .badge { font-size: 11px; padding: 3px 8px; border-radius: 5px; font-weight: 600; }
 .badge-master { background: rgba(239,68,68,0.2); color: #fca5a5; }
 .badge-veteran { background: rgba(168,85,247,0.2); color: #d8b4fe; }
