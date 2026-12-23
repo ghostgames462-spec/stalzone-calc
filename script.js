@@ -109,7 +109,7 @@ let latestRequestId = 0;
 let debounceTimer = null;
 
 try {
-  calcWorker = new Worker('worker.js');
+  calcWorker = new Worker('webworker.js');
 } catch (err) {
   calcWorker = null;
 }
